@@ -35,8 +35,10 @@ export interface Rifa {
 export interface Cuenta {
   nombre: string;
   sub: string;
-  color: string;
-  sigla: string;
+  color: string; // fondo del logo (el logo va encima)
+  sigla: string; // se muestra solo si la cuenta no tiene logo
+  logo?: string; // ruta del icono (en /public)
+  nota?: string; // texto extra bajo el monto, en el formulario de compra
   datos: [string, string][];
 }
 
@@ -115,17 +117,33 @@ export const RIFAS_INICIALES: Rifa[] = [
   },
 ];
 
+// Cambia aquí los datos reales de cada cuenta. El logo es solo el icono de la marca.
 export const CUENTAS: Cuenta[] = [
   {
-    nombre: "Pago Móvil",
-    sub: "Banco de Venezuela (0102)",
-    color: "#d90429",
-    sigla: "PM",
+    nombre: "Banco de Venezuela",
+    sub: "Pago Móvil · 0102",
+    color: "#ffffff",
+    sigla: "BDV",
+    logo: "/bancos/bdv.png",
+    nota: "Si pagas en bolívares, usa la tasa BCV del día.",
     datos: [
       ["Banco", "Banco de Venezuela"],
       ["Cédula", "31050248"],
       ["Teléfono", "04245983346"],
       ["Email", "ctortozalugo@gmail.com"],
+    ],
+  },
+  {
+    nombre: "Binance",
+    sub: "Binance Pay · USDT",
+    color: "#181a20",
+    sigla: "BN",
+    logo: "/bancos/binance.svg",
+    nota: "Envía el equivalente en USDT por Binance Pay y guarda el ID de la operación.",
+    datos: [
+      ["Binance Pay", "ctortozalugo@gmail.com"],
+      ["Moneda", "USDT"],
+      ["Red", "BEP20 (BSC)"],
     ],
   },
 ];

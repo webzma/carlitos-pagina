@@ -190,14 +190,25 @@ export function Compra() {
           <div className="form-step-title">2 · Realiza el pago</div>
           {CUENTAS.map((c) => (
             <div className="pay-detail" style={{ marginBottom: 10 }} key={c.nombre}>
-              <b>{c.nombre}</b> · {c.sub}
+              <div className="pay-head">
+                <div
+                  className={`account-logo sm${c.logo ? " with-logo" : ""}`}
+                  style={{ background: c.color }}
+                >
+                  {c.logo ? <img src={c.logo} alt={c.nombre} /> : c.sigla}
+                </div>
+                <div>
+                  <b>{c.nombre}</b>
+                  <small>{c.sub}</small>
+                </div>
+              </div>
               {c.datos.map(([k, v]) => (
                 <div key={k}>
                   {k}: <b>{v}</b> <CopyButton texto={v} />
                 </div>
               ))}
               <span className="note">
-                Monto a pagar: <b className="red">{money(total)}</b>. Si pagas en bolívares, usa la tasa BCV del día.
+                Monto a pagar: <b className="red">{money(total)}</b>. {c.nota ?? "Guarda el comprobante de la operación."}
               </span>
             </div>
           ))}

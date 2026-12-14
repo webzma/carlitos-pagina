@@ -13,8 +13,11 @@ export function Accounts({ subtitle = "Toca “Copiar” para copiar cada dato e
           {CUENTAS.map((c) => (
             <div className="account" key={c.nombre}>
               <div className="account-head">
-                <div className="account-logo" style={{ background: c.color }}>
-                  {c.sigla}
+                <div
+                  className={`account-logo${c.logo ? " with-logo" : ""}`}
+                  style={{ background: c.color }}
+                >
+                  {c.logo ? <img src={c.logo} alt={c.nombre} /> : c.sigla}
                 </div>
                 <div>
                   <h4>{c.nombre}</h4>

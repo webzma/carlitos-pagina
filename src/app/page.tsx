@@ -23,7 +23,7 @@ const LINKS = [
 const PASOS = [
   ["Elige tu rifa", "Selecciona la rifa activa que más te guste."],
   ["Elige cuántos boletos", "Desde 1 boleto o un paquete con descuento. Los números se asignan al azar."],
-  ["Paga y sube tu comprobante", "Haz el Pago Móvil y adjunta la captura con la referencia."],
+  ["Paga y sube tu comprobante", "Paga por Pago Móvil o Binance y adjunta la captura con la referencia."],
   ["¡Espera el sorteo!", "Verifica tus boletos y sigue el resultado con la lotería oficial."],
 ];
 
@@ -46,7 +46,7 @@ export default async function Home() {
               RIFA<span>EL TRIUNFO</span>
             </h1>
             <p>
-              Compra tus boletos, paga por Pago Móvil y sigue el sorteo en vivo. ¡Tu próximo premio puede
+              Compra tus boletos, paga por Pago Móvil o Binance y sigue el sorteo en vivo. ¡Tu próximo premio puede
               estar a un boleto de distancia!
             </p>
             <div className="hero-actions">
