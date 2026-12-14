@@ -3,9 +3,8 @@ import { SiteShell } from "@/components/SiteShell";
 import { RaffleCard } from "@/components/RaffleCard";
 import { Accounts } from "@/components/Accounts";
 import { Faq } from "@/components/Faq";
-import { IconFlame, IconMapPin, IconTicket, IconTrophy } from "@tabler/icons-react";
-import { SITE, money, bs, marcaDestacada } from "@/data/config";
-import { IconoPremio } from "@/components/IconoPremio";
+import { IconFlame, IconMapPin, IconTicket } from "@tabler/icons-react";
+import { SITE, marcaDestacada } from "@/data/config";
 import { conteoVendidos, listarRifas } from "@/lib/db";
 
 // Lee la base de datos en cada visita (los vendidos cambian constantemente)
@@ -32,7 +31,6 @@ export default async function Home() {
   const activas = rifas.filter((r) => r.estado === "activa");
   const finalizadas = rifas.filter((r) => r.estado !== "activa");
   const destacada = activas[0] ?? rifas[0];
-  const precioMin = Math.min(...(activas.length ? activas : rifas).map((r) => r.precio));
 
   return (
     <SiteShell links={LINKS}>
@@ -61,21 +59,8 @@ export default async function Home() {
             </div>
           </div>
           <div className="hero-art">
-            <div className="big">
-              <IconTrophy stroke={1.25} />
-            </div>
-            {destacada && (
-              <>
-                <div className="chip c1">
-                  <IconoPremio icono={destacada.icono} /> {destacada.descripcion.split("+")[0].trim()}
-                  <small>{destacada.titulo}</small>
-                </div>
-                <div className="chip c2">
-                  Desde {money(precioMin)}
-                  <small>{bs(precioMin)} por boleto</small>
-                </div>
-              </>
-            )}
+            {/* Placeholder: reemplazar por la foto principal del inicio */}
+            <img src="/hero-placeholder.svg" alt="" />
           </div>
         </div>
       </section>

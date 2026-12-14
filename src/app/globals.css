@@ -133,27 +133,17 @@ input, select, textarea { font: inherit; color: var(--text); }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-art {
   position: relative; aspect-ratio: 1; border-radius: 32px;
-  background: linear-gradient(145deg, var(--red), var(--red-2));
+  background: var(--bg-2); overflow: hidden;
   display: grid; place-items: center;
   box-shadow: 0 30px 60px rgba(217, 4, 41, .25);
 }
-.hero-art .big { font-size: clamp(7rem, 20vw, 11rem); filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .25)); animation: float 4s ease-in-out infinite; }
-.hero-art .chip {
-  position: absolute; padding: 10px 16px; border-radius: 14px;
-  background: var(--bg); border: 1px solid var(--line);
-  font-weight: 700; font-size: .9rem; box-shadow: var(--shadow);
-}
-.hero-art .chip small { display: block; color: var(--muted); font-weight: 400; font-size: .75rem; }
-.chip.c1 { top: 10%; left: -6%; }
-.chip.c2 { bottom: 12%; right: -6%; color: var(--red); }
-@keyframes float { 50% { transform: translateY(-14px) rotate(4deg); } }
+.hero-art img { width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 860px) {
   .hero .container { grid-template-columns: 1fr; text-align: center; }
   .hero p { margin-inline: auto; }
   .hero-actions { justify-content: center; }
   .hero-art { width: 100%; max-width: 340px; margin: 10px auto 0; }
-  .chip.c1 { left: 0; } .chip.c2 { right: 0; }
 }
 
 /* ---------- Stats strip ---------- */
@@ -595,7 +585,6 @@ input, select, textarea { font: inherit; color: var(--text); }
 .tabler-icon { width: 1.2em; height: 1.2em; flex: none; vertical-align: -0.22em; }
 .logo-mark .tabler-icon { width: 24px; height: 24px; }
 .menu-btn .tabler-icon { width: 28px; height: 28px; vertical-align: middle; }
-.hero-art .big .tabler-icon { width: 1em; height: 1em; color: #ffd166; }
 .card-img .tabler-icon { width: 96px; height: 96px; color: #fff; }
 .card-img.gray .tabler-icon { color: #fff; }
 .prize-visual .tabler-icon { width: 1.1em; height: 1.1em; color: #fff; }
@@ -605,7 +594,6 @@ input, select, textarea { font: inherit; color: var(--text); }
 .socials .tabler-icon, .wa-float .tabler-icon { width: 22px; height: 22px; color: #fff; }
 .footer li .tabler-icon { color: var(--red); }
 .hero-tag .tabler-icon, .section-sub .tabler-icon { color: var(--red); }
-.chip.c1 .tabler-icon { color: var(--red); }
 .upload .tabler-icon { width: 1.4em; height: 1.4em; }
 .btn .tabler-icon { width: 1.35em; height: 1.35em; vertical-align: 0; }
 .orders .actions .tabler-icon { width: 1.1em; height: 1.1em; }
