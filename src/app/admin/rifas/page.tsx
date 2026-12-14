@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { esAdmin } from "@/lib/auth";
 import { conteoVendidos, listarRifas, resumenPorRifa, ESTADOS } from "@/lib/db";
 import { IconExternalLink, IconPencil, IconPlus, IconTrash, IconTrophy } from "@tabler/icons-react";
-import { money, fmtDate } from "@/data/config";
+import { money, bs, fmtDate, imagenRifa } from "@/data/config";
 import { IconoPremio } from "@/components/IconoPremio";
 import { AdminFrame } from "../AdminFrame";
 import { ConfirmSubmit } from "../ClientButtons";
@@ -56,13 +56,18 @@ export default async function RifasAdminPage({ searchParams }: { searchParams: S
                   return (
                     <tr key={r.id}>
                       <td data-label="Rifa" className="who">
-                        <b>
-                          <IconoPremio icono={r.icono} /> {r.titulo}
-                        </b>
-                        <small>{r.descripcion}</small>
-                        <Link className="link" href={`/rifas/${r.id}`} target="_blank">
-                          /rifas/{r.id} <IconExternalLink />
-                        </Link>
+                        <div className="who-rifa">
+                          {r.imagen && <img className="thumb" src={imagenRifa(r.id)} alt="" />}
+                          <div>
+                            <b>
+                              <IconoPremio icono={r.icono} /> {r.titulo}
+                            </b>
+                            <small>{r.descripcion}</small>
+                            <Link className="link" href={`/rifas/${r.id}`} target="_blank">
+                              /rifas/{r.id} <IconExternalLink />
+                            </Link>
+                          </div>
+                        </div>
                       </td>
                       <td data-label="Estado">
                         <span className={`status ${r.estado === "activa" ? "aprobado" : "rechazado"}`}>
@@ -80,6 +85,7 @@ export default async function RifasAdminPage({ searchParams }: { searchParams: S
                       </td>
                       <td data-label="Precio">
                         <b>{money(r.precio)}</b>
+                        <span className="muted">{bs(r.precio)}</span>
                       </td>
                       <td data-label="Vendidos">
                         {vendidos[r.id] ?? 0} / {r.totalBoletos}

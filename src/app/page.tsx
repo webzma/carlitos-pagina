@@ -4,7 +4,7 @@ import { RaffleCard } from "@/components/RaffleCard";
 import { Accounts } from "@/components/Accounts";
 import { Faq } from "@/components/Faq";
 import { IconFlame, IconMapPin, IconTicket, IconTrophy } from "@tabler/icons-react";
-import { SITE, money } from "@/data/config";
+import { SITE, money, bs, marcaDestacada } from "@/data/config";
 import { IconoPremio } from "@/components/IconoPremio";
 import { conteoVendidos, listarRifas } from "@/lib/db";
 
@@ -43,7 +43,7 @@ export default async function Home() {
               <IconMapPin /> {SITE.ciudad} · Sorteos con lotería oficial
             </div>
             <h1>
-              RIFA<span>EL TRIUNFO</span>
+              {marcaDestacada.inicio}<span>{marcaDestacada.fin}</span>
             </h1>
             <p>
               Compra tus boletos, paga por Pago Móvil o Binance y sigue el sorteo en vivo. ¡Tu próximo premio puede
@@ -72,7 +72,7 @@ export default async function Home() {
                 </div>
                 <div className="chip c2">
                   Desde {money(precioMin)}
-                  <small>por boleto</small>
+                  <small>{bs(precioMin)} por boleto</small>
                 </div>
               </>
             )}

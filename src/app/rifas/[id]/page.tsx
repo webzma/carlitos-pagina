@@ -5,7 +5,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { Accounts } from "@/components/Accounts";
 import { IconTrophy } from "@tabler/icons-react";
 import { IconoPremio } from "@/components/IconoPremio";
-import { premiosDe, paquetesDe, money, fmtDate } from "@/data/config";
+import { premiosDe, paquetesDe, money, bs, fmtDate, imagenRifa } from "@/data/config";
 import { contarVendidos, obtenerRifa } from "@/lib/db";
 import { RifaProvider } from "./RifaContext";
 import { Disponibles, Progreso } from "./Disponibilidad";
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!rifa) return {};
   return {
     title: rifa.titulo,
-    description: `${rifa.titulo}: ${rifa.descripcion}. Boletos a ${money(rifa.precio)}.`,
+    description: `${rifa.titulo}: ${rifa.descripcion}. Boletos a ${money(rifa.precio)} (${bs(rifa.precio)}).`,
   };
 }
 
@@ -61,9 +61,13 @@ export default async function RifaPage({ params }: Props) {
         {/* Resumen */}
         <section className="raffle-hero">
           <div className="container raffle-top">
-            <div className="prize-visual">
+            <div className={`prize-visual${rifa.imagen ? " con-foto" : ""}`}>
               <span className={`badge ${activa ? "live" : "done"}`}>{activa ? "En venta" : "Finalizada"}</span>
-              <IconoPremio icono={rifa.icono} stroke={1.25} />
+              {rifa.imagen ? (
+                <img src={imagenRifa(rifa.id)} alt={rifa.titulo} />
+              ) : (
+                <IconoPremio icono={rifa.icono} stroke={1.25} />
+              )}
             </div>
             <div className="raffle-info">
               <h1>{rifa.titulo}</h1>
@@ -72,6 +76,7 @@ export default async function RifaPage({ params }: Props) {
                 <div className="info-box">
                   <span>Precio por boleto</span>
                   <strong className="red">{money(rifa.precio)}</strong>
+                  <small className="bs">{bs(rifa.precio)}</small>
                 </div>
                 <div className="info-box">
                   <span>Fecha del sorteo</span>

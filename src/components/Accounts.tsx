@@ -1,5 +1,5 @@
 import { CopyButton } from "./CopyButton";
-import { CUENTAS } from "@/data/config";
+import { CUENTAS, SITE, TASA_BCV } from "@/data/config";
 
 export function Accounts({ subtitle = "Toca “Copiar” para copiar cada dato en tu app del banco." }: { subtitle?: string }) {
   return (
@@ -35,6 +35,13 @@ export function Accounts({ subtitle = "Toca “Copiar” para copiar cada dato e
             </div>
           ))}
         </div>
+        <p className="rate-note">
+          Tasa BCV de referencia: 1 {SITE.moneda} ={" "}
+          <b>
+            {TASA_BCV.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {SITE.monedaBs}
+          </b>
+          . Los montos en bolívares se calculan con la tasa oficial del día.
+        </p>
       </div>
     </section>
   );

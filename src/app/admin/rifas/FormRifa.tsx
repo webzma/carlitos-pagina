@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
-import type { Rifa } from "@/data/config";
+import { type Rifa, imagenRifa } from "@/data/config";
 import { ICONOS, claveIcono } from "@/components/IconoPremio";
+import { comprimirImagen } from "@/lib/imagen";
 import { guardarRifa, type EstadoFormRifa } from "./actions";
 
 // Venezuela usa UTC-4 todo el año
@@ -22,8 +23,33 @@ export function FormRifa({ rifa }: { rifa?: Rifa }) {
   // Tras un error se muestran los valores enviados en lugar de los originales
   const v = (k: string, inicial: string | number = "") => estado.valores?.[k] ?? String(inicial);
 
+  const [preview, setPreview] = useState<string | null>(rifa?.imagen ? imagenRifa(rifa.id) : null);
+  const [quitar, setQuitar] = useState(false);
+
+  /** Comprime la foto en el navegador (máx. 1600 px, JPEG) antes de enviarla. */
+  async function alElegirImagen(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const comprimida = await comprimirImagen(file);
+    // Se reemplaza el archivo del input por la versión comprimida si el navegador lo permite
+    if (comprimida !== file) {
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(comprimida);
+        e.target.files = dt.files;
+      } catch {
+        // si no se puede, se envía el original (el servidor valida el tamaño)
+      }
+    }
+    setQuitar(false);
+    setPreview((vieja) => {
+      if (vieja?.startsWith("blob:")) URL.revokeObjectURL(vieja);
+      return URL.createObjectURL(comprimida);
+    });
+  }
+
   return (
-    <form action={accion} className="rifa-form">
+    <form action={accion} className="rifa-form" encType="multipart/form-data">
       <input type="hidden" name="modo" value={rifa ? "editar" : "crear"} />
       {rifa && <input type="hidden" name="id" value={rifa.id} />}
 
@@ -102,6 +128,35 @@ export function FormRifa({ rifa }: { rifa?: Rifa }) {
               <option value="alt">Alternativo</option>
               <option value="gray">Gris</option>
             </select>
+          </div>
+          <div className="field span-2">
+            <label>Foto del evento (opcional)</label>
+            <div className="imagen-campo">
+              {preview && !quitar ? (
+                <img className="imagen-preview" src={preview} alt="Vista previa de la foto" />
+              ) : (
+                <div className="imagen-vacia">Sin foto</div>
+              )}
+              <div>
+                <input type="file" name="imagen" accept="image/jpeg,image/png,image/webp" onChange={alElegirImagen} />
+                <small className="muted">
+                  JPG, PNG o WEBP (máx. 4 MB). Se recorta a 1600 px y se comprime antes de subirla. Sin foto se
+                  muestra el ícono de la rifa.
+                </small>
+                {rifa?.imagen && (
+                  <label className="imagen-quitar">
+                    <input
+                      type="checkbox"
+                      name="quitarImagen"
+                      value="1"
+                      checked={quitar}
+                      onChange={(e) => setQuitar(e.target.checked)}
+                    />
+                    Quitar la foto actual
+                  </label>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </fieldset>

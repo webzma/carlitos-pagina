@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Recordatorio de actualizaciones de seguridad de Next.js (revisión manual)
   experimental: {
     agentUpgrade: "security",
+    // Las fotos de las rifas se comprimen en el navegador, pero pueden superar 1 MB
+    serverActions: { bodySizeLimit: "5mb" },
   },
 };
 

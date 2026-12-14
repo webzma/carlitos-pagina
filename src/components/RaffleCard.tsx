@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { IconCalendarEvent, IconTicket, IconTrophy } from "@tabler/icons-react";
-import { type Rifa, money, fmtDate } from "@/data/config";
+import { type Rifa, money, bs, fmtDate, imagenRifa } from "@/data/config";
 import { IconoPremio } from "./IconoPremio";
 
 export function RaffleCard({ rifa, vendidos }: { rifa: Rifa; vendidos: number }) {
@@ -9,9 +9,13 @@ export function RaffleCard({ rifa, vendidos }: { rifa: Rifa; vendidos: number })
 
   return (
     <article className="card">
-      <div className={`card-img ${rifa.estilo ?? ""}`}>
+      <div className={`card-img ${rifa.estilo ?? ""}${rifa.imagen ? " con-foto" : ""}`}>
         <span className={`badge ${activa ? "live" : "done"}`}>{activa ? "En venta" : "Finalizada"}</span>
-        <IconoPremio icono={rifa.icono} stroke={1.25} />
+        {rifa.imagen ? (
+          <img src={imagenRifa(rifa.id)} alt={rifa.titulo} loading="lazy" />
+        ) : (
+          <IconoPremio icono={rifa.icono} stroke={1.25} />
+        )}
       </div>
       <div className="card-body">
         <h3>{rifa.titulo}</h3>
@@ -20,8 +24,9 @@ export function RaffleCard({ rifa, vendidos }: { rifa: Rifa; vendidos: number })
           <span>
             <IconCalendarEvent /> {fmtDate(rifa.fecha)}
           </span>
-          <span>
+          <span className="precio">
             Boleto: <b>{money(rifa.precio)}</b>
+            <small className="bs">{bs(rifa.precio)}</small>
           </span>
         </div>
         {activa ? (

@@ -28,6 +28,7 @@ export interface Rifa {
   estado: "activa" | "finalizada";
   ganador?: string;
   estilo?: "" | "alt" | "gray";
+  imagen?: string; // tipo MIME de la foto subida desde el admin (los datos están en la tabla)
   premios?: Premio[];
   paquetes?: Paquete[];
 }
@@ -43,14 +44,30 @@ export interface Cuenta {
 }
 
 export const SITE = {
-  marca: "Rifa El Triunfo",
+  marca: "Gana con Carlito",
   ciudad: "Venezuela",
   whatsapp: "584245983346", // solo números, con código de país
   email: "ctortozalugo@gmail.com",
   instagram: "#",
   tiktok: "#",
   moneda: "$",
+  monedaBs: "Bs.",
 };
+
+/**
+ * Tasa BCV (bolívares por dólar) con la que se muestran los precios en Bs.
+ * Actualízala cuando cambie el dólar oficial, o define NEXT_PUBLIC_TASA_BCV
+ * antes de compilar para no tocar el código.
+ */
+export const TASA_BCV: number =
+  Number(process.env.NEXT_PUBLIC_TASA_BCV) || 939.32;
+
+/** "Gana con Carlito" → { inicio: "GANA CON", fin: "CARLITO" } para resaltar la última palabra */
+export const marcaDestacada = (() => {
+  const palabras = SITE.marca.toUpperCase().split(" ");
+  const fin = palabras.pop() ?? "";
+  return { inicio: palabras.join(" "), fin };
+})();
 
 export const PAQUETES_DEFAULT: Paquete[] = [
   { cant: 2, desc: 0 },
@@ -160,6 +177,16 @@ export function paquetesDe(r: Rifa): Paquete[] {
 
 export const money = (n: number) =>
   `${SITE.moneda}${Number(n).toLocaleString("es", { maximumFractionDigits: 2 })}`;
+
+/** Precio en bolívares a la tasa BCV configurada: "Bs. 1.878,64" */
+export const bs = (n: number) =>
+  `${SITE.monedaBs} ${(Number(n) * TASA_BCV).toLocaleString("es-VE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+/** URL pública de la foto subida para una rifa */
+export const imagenRifa = (id: string) => `/api/rifas/${encodeURIComponent(id)}/imagen`;
 
 export const fmtDate = (iso: string) =>
   new Date(iso)

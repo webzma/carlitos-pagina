@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { esAdmin } from "@/lib/auth";
-import { actualizarRifa, borrarRifa, crearRifa } from "@/lib/db";
+import { actualizarRifa, borrarRifa, crearRifa, obtenerRifa } from "@/lib/db";
 import type { Paquete, Premio, Rifa } from "@/data/config";
 import { esIcono, claveIcono, ICONO_DEFECTO } from "@/components/IconoPremio";
 
@@ -13,6 +13,9 @@ export interface EstadoFormRifa {
 
 const MAX_BOLETOS = 10000; // la página de la rifa dibuja todos los números
 const ESTILOS = ["", "alt", "gray"];
+// Vercel limita el cuerpo de la petición a 4,5 MB; el navegador comprime la foto antes de enviarla
+const MAX_IMAGEN = 4 * 1024 * 1024;
+const TIPOS_IMAGEN = ["image/jpeg", "image/png", "image/webp"];
 
 const slug = (s: string) =>
   s
@@ -89,6 +92,21 @@ export async function guardarRifa(_prev: EstadoFormRifa, fd: FormData): Promise<
   const paquetes = leerPaquetes(campo("paquetes", 2000));
   if (typeof paquetes === "string") return fallo(paquetes);
 
+  // Foto: se reemplaza si llega un archivo, se borra con la casilla, y si no se conserva
+  const antes = nueva ? null : await obtenerRifa(id);
+  const archivo = fd.get("imagen");
+  const nuevaImagen = archivo instanceof File && archivo.size > 0 ? archivo : null;
+  const quitarImagen = fd.get("quitarImagen") === "1";
+  if (nuevaImagen) {
+    if (!TIPOS_IMAGEN.includes(nuevaImagen.type)) return fallo("La foto debe ser una imagen JPG, PNG o WEBP");
+    if (nuevaImagen.size > MAX_IMAGEN) return fallo("La foto no puede pesar más de 4 MB");
+  }
+  const imagen = nuevaImagen
+    ? { tipo: nuevaImagen.type, datos: new Uint8Array(await nuevaImagen.arrayBuffer()) }
+    : quitarImagen
+      ? null
+      : undefined;
+
   const rifa: Rifa = {
     id,
     titulo,
@@ -101,11 +119,12 @@ export async function guardarRifa(_prev: EstadoFormRifa, fd: FormData): Promise<
     estado,
     ganador: campo("ganador", 120) || undefined,
     estilo: (estilo || undefined) as Rifa["estilo"],
+    imagen: nuevaImagen ? nuevaImagen.type : quitarImagen ? undefined : antes?.imagen,
     premios: premios.length ? premios : undefined,
     paquetes: paquetes.length ? paquetes : undefined,
   };
 
-  const r = nueva ? await crearRifa(rifa) : await actualizarRifa(rifa);
+  const r = nueva ? await crearRifa(rifa, imagen ?? null) : await actualizarRifa(rifa, imagen);
   if ("error" in r) return fallo(r.error);
 
   redirect(`/admin/rifas?tipo=ok&msg=${encodeURIComponent(`Rifa "${titulo}" ${nueva ? "creada" : "guardada"}`)}`);

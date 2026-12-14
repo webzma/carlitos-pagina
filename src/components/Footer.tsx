@@ -8,7 +8,7 @@ import {
   IconPhone,
   IconTrophy,
 } from "@tabler/icons-react";
-import { SITE, waLink } from "@/data/config";
+import { SITE, marcaDestacada, waLink } from "@/data/config";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -24,7 +24,7 @@ export function Footer() {
                   <IconTrophy />
                 </span>
                 <span>
-                  RIFA <b>EL TRIUNFO</b>
+                  {marcaDestacada.inicio} <b>{marcaDestacada.fin}</b>
                 </span>
               </Link>
               <p>

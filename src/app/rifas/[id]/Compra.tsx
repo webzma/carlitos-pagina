@@ -13,7 +13,7 @@ import {
 } from "@tabler/icons-react";
 import { CopyButton } from "@/components/CopyButton";
 import { toast } from "@/components/Toaster";
-import { CUENTAS, money, waLink } from "@/data/config";
+import { CUENTAS, money, bs, waLink } from "@/data/config";
 import { calcularTotal } from "@/lib/precios";
 import { comprimirImagen } from "@/lib/imagen";
 import { Modal } from "./Modal";
@@ -113,6 +113,7 @@ export function Compra() {
               <b>{p.cant}</b>
               <small>{p.cant === 1 ? "boleto" : "boletos"}</small>
               <span className="price">{money(calcularTotal(rifa.precio, p.cant, rifa.paquetes))}</span>
+              <span className="price-bs">{bs(calcularTotal(rifa.precio, p.cant, rifa.paquetes))}</span>
             </button>
           ))}
       </div>
@@ -145,8 +146,9 @@ export function Compra() {
 
       <div className="cart">
         <div className="cart-total">
-          {cantidad} boleto{cantidad === 1 ? "" : "s"} · Total: <b>{money(total)}</b>
-          {total < sinDescuento && <s>{money(sinDescuento)}</s>}
+          {cantidad} boleto{cantidad === 1 ? "" : "s"} · Total: <b>{money(total)}</b>{" "}
+          <span className="bs">≈ {bs(total)}</span>
+          {total < sinDescuento && <s>{money(sinDescuento)} · {bs(sinDescuento)}</s>}
         </div>
         <button className="btn btn-primary" onClick={() => setCompraAbierta(true)}>
           Continuar <IconArrowRight />
@@ -208,7 +210,7 @@ export function Compra() {
                 </div>
               ))}
               <span className="note">
-                Monto a pagar: <b className="red">{money(total)}</b>. {c.nota ?? "Guarda el comprobante de la operación."}
+                Monto a pagar: <b className="red">{money(total)}</b> ({bs(total)}). {c.nota ?? "Guarda el comprobante de la operación."}
               </span>
             </div>
           ))}
@@ -246,7 +248,9 @@ export function Compra() {
             <span>
               {cantidad} boleto{cantidad === 1 ? "" : "s"} (números al azar)
             </span>
-            <b>{money(total)}</b>
+            <b>
+              {money(total)} <small className="bs">{bs(total)}</small>
+            </b>
           </div>
 
           <label className="check">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { IconLock, IconMenu2, IconTrophy, IconX } from "@tabler/icons-react";
+import { marcaDestacada } from "@/data/config";
 
 export type NavLink = { href: string; label: string };
 
@@ -17,7 +18,7 @@ export function Header({ links }: { links: NavLink[] }) {
             <IconTrophy />
           </span>
           <span>
-            RIFA <b>EL TRIUNFO</b>
+            {marcaDestacada.inicio} <b>{marcaDestacada.fin}</b>
           </span>
         </Link>
         <button className="menu-btn" aria-label="Menú" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>

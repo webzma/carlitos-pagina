@@ -181,6 +181,9 @@ input, select, textarea { font: inherit; color: var(--text); }
 }
 .card-img.alt { background: linear-gradient(135deg, #2a2a2e, #111); }
 .card-img.gray { background: linear-gradient(135deg, #d9d9de, #b9b9c0); filter: grayscale(.7); }
+.card-img.con-foto { background: var(--bg-2); }
+.card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-img .badge { z-index: 2; }
 .badge {
   position: absolute; top: 14px; left: 14px;
   padding: 5px 12px; border-radius: 999px;
@@ -194,7 +197,11 @@ input, select, textarea { font: inherit; color: var(--text); }
 .card-body h3 { font-family: var(--display); font-size: 1.9rem; letter-spacing: 1px; line-height: 1; }
 .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; }
 .meta b { color: var(--red); }
+.meta .precio { text-align: right; display: grid; gap: 2px; }
+.meta .precio .bs { font-size: .75rem; font-weight: 500; }
+.bs { color: var(--muted); font-weight: 500; font-size: .8rem; }
 .card-body .btn { margin-top: auto; }
+.info-box .bs { display: block; font-weight: 600; }
 
 .progress { height: 10px; background: var(--bg-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
 .progress > div { height: 100%; background: linear-gradient(90deg, var(--red-2), var(--red)); border-radius: 999px; transition: width .6s; }
@@ -236,6 +243,8 @@ input, select, textarea { font: inherit; color: var(--text); }
 .account-row div { font-weight: 600; text-align: right; word-break: break-all; }
 .copy { background: var(--red-soft); color: var(--red-2); border-radius: 8px; padding: 3px 9px; font-size: .75rem; font-weight: 600; }
 .copy:hover { background: var(--red); color: #fff; }
+.rate-note { text-align: center; color: var(--muted); font-size: .82rem; margin-top: 16px; }
+.rate-note b { color: var(--red); }
 
 /* ---------- FAQ ---------- */
 .faq { max-width: 780px; margin-inline: auto; display: grid; gap: 12px; }
@@ -298,6 +307,9 @@ input, select, textarea { font: inherit; color: var(--text); }
   box-shadow: 0 30px 60px rgba(217, 4, 41, .2);
 }
 .prize-visual .badge { font-size: .8rem; }
+.prize-visual.con-foto { background: var(--bg-2); overflow: hidden; }
+.prize-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.prize-visual .badge { z-index: 2; }
 .raffle-info h1 { font-family: var(--display); font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1; letter-spacing: 1px; }
 .raffle-info .lead { color: var(--muted); margin: 10px 0 20px; }
 .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
@@ -340,6 +352,8 @@ input, select, textarea { font: inherit; color: var(--text); }
 .pack b { font-family: var(--display); font-size: 2.2rem; display: block; line-height: 1; }
 .pack small { color: var(--muted); }
 .pack .price { color: var(--red); font-weight: 700; display: block; margin-top: 6px; }
+.pack .price-bs { color: var(--muted); font-size: .72rem; display: block; margin-top: 1px; }
+.pack.on .price-bs { color: #fff; opacity: .85; }
 .pack .tag {
   position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
   background: var(--dark); color: #fff; font-size: .68rem; font-weight: 700;
@@ -359,6 +373,7 @@ input, select, textarea { font: inherit; color: var(--text); }
 .cart-total { color: var(--muted); font-size: .9rem; }
 .cart-total b { color: var(--red); font-size: 1.3rem; }
 .cart-total s { margin-left: 8px; color: var(--muted); font-size: .85rem; }
+.cart-total .bs { display: inline; font-size: .85rem; margin-left: 2px; }
 
 .prizes-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .prizes-list.single { grid-template-columns: minmax(0, 420px); justify-content: center; }
@@ -420,6 +435,7 @@ input, select, textarea { font: inherit; color: var(--text); }
 .check input { margin-top: 4px; accent-color: var(--red); }
 .summary-box { background: var(--bg-2); border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 0; }
 .summary-box b { color: var(--red); font-size: 1.3rem; }
+.summary-box b .bs { font-size: .78rem; font-weight: 600; }
 .success { text-align: center; }
 .success .ico { font-size: 4rem; }
 
@@ -463,6 +479,7 @@ input, select, textarea { font: inherit; color: var(--text); }
 .orders tr:last-child td { border-bottom: 0; }
 .orders .nums b { font-size: .75rem; padding: 1px 6px; }
 .orders .who b { display: block; }
+.who-rifa { display: flex; gap: 10px; align-items: flex-start; }
 .orders .who small, .orders .muted { color: var(--muted); font-size: .8rem; display: block; }
 .orders a.link { color: var(--red); font-weight: 600; }
 .orders .actions { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -471,6 +488,14 @@ input, select, textarea { font: inherit; color: var(--text); }
 .act-no { background: var(--red-soft); color: var(--red-2); }
 .act-reset { background: var(--bg-2); color: var(--muted); }
 .thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.imagen-campo { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+.imagen-preview, .imagen-vacia {
+  width: 150px; height: 105px; flex: 0 0 auto; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg-2); object-fit: cover;
+}
+.imagen-vacia { display: grid; place-items: center; color: var(--muted); font-size: .8rem; }
+.imagen-quitar { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .85rem; }
+.rifa-form input[type="file"] { padding: 8px 0; max-width: 100%; }
 .empty { text-align: center; padding: 40px; color: var(--muted); }
 .flash-msg { padding: 12px 16px; border-radius: 12px; margin-bottom: 14px; font-weight: 600; }
 .flash-msg.ok { background: var(--ok-soft); color: var(--ok); }
@@ -523,6 +548,7 @@ input, select, textarea { font: inherit; color: var(--text); }
   .cantidad-fila { justify-content: center; text-align: center; }
   .cart { padding: 12px 14px; gap: 10px; border-radius: 16px; }
   .cart .btn { width: 100%; }
+  .imagen-campo { flex-direction: column; }
   .modal { padding: 10px; }
   .modal-box { padding: 22px 18px; border-radius: 18px; }
   .modal-box h3 { font-size: 1.7rem; padding-right: 28px; }

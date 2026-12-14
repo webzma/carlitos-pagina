@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IconTrophy } from "@tabler/icons-react";
+import { marcaDestacada } from "@/data/config";
 import { logout } from "./actions";
 
 export function AdminFrame({ logueado, children }: { logueado: boolean; children: React.ReactNode }) {
@@ -12,7 +13,7 @@ export function AdminFrame({ logueado, children }: { logueado: boolean; children
               <IconTrophy />
             </span>
             <span>
-              PANEL <b>EL TRIUNFO</b>
+              PANEL <b>{marcaDestacada.fin}</b>
             </span>
           </Link>
           {logueado && (
